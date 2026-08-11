@@ -1,0 +1,74 @@
+/* Custom utility classes and overrides */
+
+/* Smooth reveal animation classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specific Delay for staggered animations */
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+/* Image zoom effect class for projects */
+.img-zoom {
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.group:hover .img-zoom {
+    transform: scale(1.05);
+}
+
+/* Profile Photo Subtle Float Animation */
+@keyframes profileFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+.profile-float {
+    animation: profileFloat 6s ease-in-out infinite;
+}
+
+/* Custom Modal Animation states */
+#project-modal:not(.hidden) {
+    display: flex;
+}
+#project-modal.modal-active {
+    opacity: 1;
+    pointer-events: auto;
+}
+#project-modal.modal-active #modal-body {
+    transform: translateY(0);
+}
+
+/* Fallback image placeholder styles */
+.image-fallback {
+    background: linear-gradient(135deg, #fafafa 0%, #f4f4f5 100%);
+}
+
+/* Respect user preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+    .img-zoom, .profile-float {
+        transition: none;
+        animation: none;
+    }
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
